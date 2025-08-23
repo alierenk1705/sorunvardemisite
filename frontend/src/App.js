@@ -11,9 +11,10 @@ import { Badge } from "./components/ui/badge";
 import { Separator } from "./components/ui/separator";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/ui/select";
 import { toast } from "sonner";
 import { Toaster } from "./components/ui/sonner";
-import { MessageSquare, Heart, Lightbulb, Plus, Eye, Moon, Sun, Users, TrendingUp } from "lucide-react";
+import { MessageSquare, Heart, Lightbulb, Plus, Eye, Moon, Sun, Users, TrendingUp, Filter, Tag } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
