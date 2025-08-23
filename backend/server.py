@@ -49,6 +49,7 @@ class Problem(BaseModel):
     category: ProblemCategory = ProblemCategory.OTHER
     author_name: Optional[str] = None
     is_anonymous: bool = True
+    user_identifier: str = Field(default_factory=lambda: str(uuid.uuid4()))  # For tracking ownership
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     support_count: int = 0
     solution_count: int = 0
@@ -59,6 +60,7 @@ class ProblemCreate(BaseModel):
     category: ProblemCategory = ProblemCategory.OTHER
     author_name: Optional[str] = None
     is_anonymous: bool = True
+    user_identifier: str
 
 class Comment(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
