@@ -262,6 +262,30 @@ async def get_categories():
     ]
     return categories
 
+# Delete problem endpoint
+@api_router.delete("/problems/{problem_id}")
+async def delete_problem(problem_id: str, user_identifier: str):
+    # Find the problem
+    problem = await db.problems.find_one({"id": problem_id})
+    if not problem:
+        raise HTTPException(status_code=404, detail="Problem not found")
+    
+    # Check if user owns this problem
+    if problem.get("user_identifier") != user_identifier:
+        raise HTTPException(status_code=403, detail="Not authorized to delete this problem")
+    
+    # Delete related comments and reactions
+    await db.comments.delete_many({"problem_id": problem_id})
+    await db.reactions.delete_many({"problem_id": problem_id})
+    
+    # Delete the problem
+    result = await db.problems.delete_one({"id": problem_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Problem not found")
+    
+    return {"message": "Problem successfully deleted"}
+
 # Health check endpoint
 @api_router.get("/")
 async def root():
