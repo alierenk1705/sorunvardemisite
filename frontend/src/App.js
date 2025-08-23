@@ -55,9 +55,14 @@ function App() {
   );
 
   useEffect(() => {
+    fetchCategories();
     fetchProblems();
     fetchPopularProblems();
   }, []);
+
+  useEffect(() => {
+    fetchProblems();
+  }, [selectedCategory]);
 
   useEffect(() => {
     if (darkMode) {
@@ -67,9 +72,20 @@ function App() {
     }
   }, [darkMode]);
 
+  const fetchCategories = async () => {
+    try {
+      const response = await axios.get(`${API}/categories`);
+      setCategories(response.data);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+    }
+  };
+
   const fetchProblems = async () => {
     try {
-      const response = await axios.get(`${API}/problems`);
+      const response = await axios.get(`${API}/problems`, {
+        params: selectedCategory !== "all" ? { category: selectedCategory } : {}
+      });
       setProblems(response.data);
     } catch (error) {
       console.error('Error fetching problems:', error);
