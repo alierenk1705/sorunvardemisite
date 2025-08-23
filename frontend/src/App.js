@@ -232,7 +232,7 @@ function App() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center">
-                <Users className="w-7 h-7 text-white" />
+                <Lightbulb className="w-7 h-7 text-white" />
               </div>
               <div>
                 <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Sorun Var Demi</h1>
