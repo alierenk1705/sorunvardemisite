@@ -30,6 +30,17 @@ class ReactionType(str, Enum):
     SUPPORT = "support"
     SOLUTION = "solution"
 
+class ProblemCategory(str, Enum):
+    WORK = "is_hayati"
+    FAMILY = "aile"
+    HEALTH = "saglik"
+    EDUCATION = "egitim"
+    RELATIONSHIPS = "iliskiler"
+    FINANCIAL = "mali_durumlar"
+    TECHNOLOGY = "teknoloji"
+    SOCIAL = "sosyal_hayat"
+    OTHER = "diger"
+
 # Models
 class Problem(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
