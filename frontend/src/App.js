@@ -499,6 +499,10 @@ function App() {
                   <Badge variant="secondary">
                     {selectedProblem.is_anonymous ? 'Anonim' : selectedProblem.author_name}
                   </Badge>
+                  <Badge className={`${getCategoryColor(selectedProblem.category)}`}>
+                    <Tag className="w-3 h-3 mr-1" />
+                    {getCategoryLabel(selectedProblem.category)}
+                  </Badge>
                   <span className="text-sm text-gray-500">
                     {formatDate(selectedProblem.created_at)}
                   </span>
