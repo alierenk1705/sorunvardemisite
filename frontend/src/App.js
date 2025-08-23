@@ -483,6 +483,22 @@ function App() {
                             <MessageSquare className="w-4 h-4" />
                             <span>Yorumlar</span>
                           </Button>
+                          
+                          {problem.user_identifier === userIdentifier && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                if (window.confirm('Bu sorunu silmek istediğinizden emin misiniz?')) {
+                                  handleDeleteProblem(problem.id);
+                                }
+                              }}
+                              className="flex items-center space-x-1 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                              <span>Sil</span>
+                            </Button>
+                          )}
                         </div>
                       </div>
                     </CardHeader>
