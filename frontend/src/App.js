@@ -22,6 +22,8 @@ const API = `${BACKEND_URL}/api`;
 function App() {
   const [problems, setProblems] = useState([]);
   const [popularProblems, setPopularProblems] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedProblem, setSelectedProblem] = useState(null);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -32,6 +34,7 @@ function App() {
   const [problemForm, setProblemForm] = useState({
     title: "",
     description: "",
+    category: "diger",
     author_name: "",
     is_anonymous: true
   });
