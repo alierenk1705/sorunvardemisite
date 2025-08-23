@@ -223,7 +223,7 @@ function App() {
   const displayProblems = activeTab === "recent" ? problems : popularProblems;
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'dark bg-gray-900' : 'bg-gradient-to-br from-orange-50 via-red-50 to-pink-50'}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'dark bg-gray-900' : 'bg-gray-50'}`}>
       <Toaster position="top-right" />
       
       {/* Header */}
