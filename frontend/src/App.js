@@ -201,6 +201,24 @@ function App() {
     });
   };
 
+  const handleDeleteProblem = async (problemId) => {
+    try {
+      await axios.delete(`${API}/problems/${problemId}?user_identifier=${userIdentifier}`);
+      toast.success('Sorun başarıyla silindi!');
+      fetchProblems();
+      fetchPopularProblems();
+    } catch (error) {
+      if (error.response?.status === 403) {
+        toast.error('Bu sorunu silme yetkiniz yok');
+      } else if (error.response?.status === 404) {
+        toast.error('Sorun bulunamadı');
+      } else {
+        console.error('Error deleting problem:', error);
+        toast.error('Sorun silinirken hata oluştu');
+      }
+    }
+  };
+
   const getCategoryLabel = (categoryValue) => {
     const category = categories.find(cat => cat.value === categoryValue);
     return category ? category.label : categoryValue;
