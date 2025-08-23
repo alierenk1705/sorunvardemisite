@@ -371,18 +371,38 @@ function App() {
         {/* Problems Section */}
         <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
           <CardHeader>
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-4">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="recent" className="flex items-center space-x-2">
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Son Sorunlar</span>
-                </TabsTrigger>
-                <TabsTrigger value="popular" className="flex items-center space-x-2">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>Popüler Sorunlar</span>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+              <Tabs value={activeTab} onValueChange={setActiveTab}>
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="recent" className="flex items-center space-x-2">
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Son Sorunlar</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="popular" className="flex items-center space-x-2">
+                    <TrendingUp className="w-4 h-4" />
+                    <span>Popüler Sorunlar</span>
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+              
+              {activeTab === "recent" && (
+                <div className="flex items-center space-x-2">
+                  <Filter className="w-4 h-4 text-gray-500" />
+                  <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder="Kategori filtrele" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map((category) => (
+                        <SelectItem key={category.value} value={category.value}>
+                          {category.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </div>
           </CardHeader>
           
           <CardContent>
