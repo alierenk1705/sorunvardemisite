@@ -42,8 +42,8 @@ class Problem(BaseModel):
     solution_count: int = 0
 
 class ProblemCreate(BaseModel):
-    title: str
-    description: str
+    title: str = Field(..., min_length=1, description="Problem title is required")
+    description: str = Field(..., min_length=1, description="Problem description is required")
     author_name: Optional[str] = None
     is_anonymous: bool = True
 
