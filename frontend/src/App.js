@@ -228,15 +228,15 @@ function App() {
       
       {/* Header */}
       <header className="border-b bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center">
-                <Users className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                <Users className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Sorun Paylaş</h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Topluluğun desteğini al</p>
+                <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Sorun Var Demi</h1>
+                <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">Sorununu dile getir, yalnız olmadığını keşfet.</p>
               </div>
             </div>
             
