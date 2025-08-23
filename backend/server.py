@@ -46,6 +46,7 @@ class Problem(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
     description: str
+    category: ProblemCategory = ProblemCategory.OTHER
     author_name: Optional[str] = None
     is_anonymous: bool = True
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -55,6 +56,7 @@ class Problem(BaseModel):
 class ProblemCreate(BaseModel):
     title: str = Field(..., min_length=1, description="Problem title is required")
     description: str = Field(..., min_length=1, description="Problem description is required")
+    category: ProblemCategory = ProblemCategory.OTHER
     author_name: Optional[str] = None
     is_anonymous: bool = True
 
