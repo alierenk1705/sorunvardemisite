@@ -303,6 +303,22 @@ function App() {
                   />
                 </div>
                 
+                <div>
+                  <Label htmlFor="category">Kategori</Label>
+                  <Select value={problemForm.category} onValueChange={(value) => setProblemForm({...problemForm, category: value})}>
+                    <SelectTrigger className="mt-2">
+                      <SelectValue placeholder="Kategori seçin" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.filter(cat => cat.value !== "all").map((category) => (
+                        <SelectItem key={category.value} value={category.value}>
+                          {category.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
                 <div className="flex items-center space-x-2">
                   <Switch
                     id="anonymous"
