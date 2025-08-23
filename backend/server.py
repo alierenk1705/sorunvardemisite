@@ -57,7 +57,7 @@ class Comment(BaseModel):
 
 class CommentCreate(BaseModel):
     problem_id: str
-    content: str
+    content: str = Field(..., min_length=1, description="Comment content is required")
     author_name: Optional[str] = None
     is_anonymous: bool = True
 
