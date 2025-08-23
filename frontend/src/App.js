@@ -126,7 +126,8 @@ function App() {
         description: problemForm.description,
         category: problemForm.category,
         author_name: problemForm.is_anonymous ? null : problemForm.author_name,
-        is_anonymous: problemForm.is_anonymous
+        is_anonymous: problemForm.is_anonymous,
+        user_identifier: userIdentifier
       });
       
       toast.success('Sorununuz başarıyla paylaşıldı!');
