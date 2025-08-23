@@ -124,12 +124,13 @@ function App() {
       await axios.post(`${API}/problems`, {
         title: problemForm.title,
         description: problemForm.description,
+        category: problemForm.category,
         author_name: problemForm.is_anonymous ? null : problemForm.author_name,
         is_anonymous: problemForm.is_anonymous
       });
       
       toast.success('Sorununuz başarıyla paylaşıldı!');
-      setProblemForm({ title: "", description: "", author_name: "", is_anonymous: true });
+      setProblemForm({ title: "", description: "", category: "diger", author_name: "", is_anonymous: true });
       fetchProblems();
       fetchPopularProblems();
     } catch (error) {
