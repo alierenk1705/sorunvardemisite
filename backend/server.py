@@ -114,6 +114,55 @@ async def get_problems():
     
     return result_problems
 
+@api_router.get("/problems/popular", response_model=List[Problem])
+async def get_popular_problems():
+    # Get problems with most reactions (support + solution)
+    pipeline = [
+        {
+            "$lookup": {
+                "from": "reactions",
+                "localField": "id",
+                "foreignField": "problem_id",
+                "as": "reactions"
+            }
+        },
+        {
+            "$addFields": {
+                "total_reactions": {"$size": "$reactions"},
+                "support_count": {
+                    "$size": {
+                        "$filter": {
+                            "input": "$reactions",
+                            "cond": {"$eq": ["$$this.reaction_type", "support"]}
+                        }
+                    }
+                },
+                "solution_count": {
+                    "$size": {
+                        "$filter": {
+                            "input": "$reactions",
+                            "cond": {"$eq": ["$$this.reaction_type", "solution"]}
+                        }
+                    }
+                }
+            }
+        },
+        {"$match": {"total_reactions": {"$gte": 1}}},
+        {"$sort": {"total_reactions": -1}},
+        {"$limit": 20}
+    ]
+    
+    popular_problems = await db.problems.aggregate(pipeline).to_list(20)
+    result = []
+    for problem in popular_problems:
+        problem = parse_from_mongo(problem)
+        # Remove the reactions array as we don't need it in response
+        problem.pop("reactions", None)
+        problem.pop("total_reactions", None)
+        result.append(Problem(**problem))
+    
+    return result
+
 @api_router.get("/problems/{problem_id}", response_model=Problem)
 async def get_problem(problem_id: str):
     problem = await db.problems.find_one({"id": problem_id})
