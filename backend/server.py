@@ -106,8 +106,13 @@ async def create_problem(problem_data: ProblemCreate):
     return problem
 
 @api_router.get("/problems", response_model=List[Problem])
-async def get_problems():
-    problems = await db.problems.find().sort("created_at", -1).to_list(100)
+async def get_problems(category: Optional[str] = None):
+    # Build query filter
+    filter_query = {}
+    if category and category != "all":
+        filter_query["category"] = category
+    
+    problems = await db.problems.find(filter_query).sort("created_at", -1).to_list(100)
     result_problems = []
     
     for problem in problems:
