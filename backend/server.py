@@ -243,6 +243,23 @@ async def create_reaction(reaction_data: ReactionCreate):
     await db.reactions.insert_one(reaction_dict)
     return reaction
 
+# Get categories endpoint
+@api_router.get("/categories")
+async def get_categories():
+    categories = [
+        {"value": "all", "label": "Tüm Kategoriler"},
+        {"value": "is_hayati", "label": "İş Hayatı"},
+        {"value": "aile", "label": "Aile"},
+        {"value": "saglik", "label": "Sağlık"},
+        {"value": "egitim", "label": "Eğitim"},
+        {"value": "iliskiler", "label": "İlişkiler"},
+        {"value": "mali_durumlar", "label": "Mali Durumlar"},
+        {"value": "teknoloji", "label": "Teknoloji"},
+        {"value": "sosyal_hayat", "label": "Sosyal Hayat"},
+        {"value": "diger", "label": "Diğer"}
+    ]
+    return categories
+
 # Health check endpoint
 @api_router.get("/")
 async def root():
